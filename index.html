@@ -792,7 +792,8 @@
     FRA:{lat:50.03,lon:8.56,city:"Frankfurt",cc:"DE"}, MXP:{lat:45.63,lon:8.72,city:"Milan",cc:"IT"},
     HEL:{lat:60.32,lon:24.96,city:"Helsinki",cc:"FI"}, MUC:{lat:48.35,lon:11.79,city:"Munich",cc:"DE"},
     CGN:{lat:50.87,lon:7.14,city:"Cologne",cc:"DE"}, TIV:{lat:42.40,lon:18.72,city:"Tivat",cc:"ME"},
-    DBV:{lat:42.56,lon:18.27,city:"Dubrovnik",cc:"HR"}, CDG:{lat:49.01,lon:2.55,city:"Paris",cc:"FR"}
+    DBV:{lat:42.56,lon:18.27,city:"Dubrovnik",cc:"HR"}, CDG:{lat:49.01,lon:2.55,city:"Paris",cc:"FR"},
+    MDW:{lat:41.79,lon:-87.75,city:"Chicago",cc:"US"}, STL:{lat:38.75,lon:-90.37,city:"St. Louis",cc:"US"}
   };
   var FLIGHTS = [
     ["2026","SLC","DEN"],["2026","DEN","SLC"],
@@ -824,7 +825,10 @@
     ["2024","SFO","DEN"],
     ["2021","DEN","ORD"],["2021","ORD","HEL"],["2021","HEL","LHR"],["2021","LHR","DEN"],
     ["2023","DEN","MUC"],["2023","MUC","TIV"],["2023","TIV","MUC"],["2023","MUC","CGN"],
-    ["2023","CGN","LHR"],["2023","LHR","DEN"],["2023","DBV","CDG"]
+    ["2023","CGN","LHR"],["2023","LHR","DEN"],["2023","DBV","CDG"],
+    ["2023","DEN","LAS"],["2023","LAS","DEN"],
+    ["2023","DEN","MDW"],["2023","MDW","JAX"],["2023","JAX","STL"],["2023","STL","DEN"],
+    ["2021","DEN","JAX"],["2020","DEN","JAX"]
   ];
   (function renderFlights() {
     var mapEl = document.getElementById("flightMap"); if (!mapEl) return;
