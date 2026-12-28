@@ -215,18 +215,30 @@
   .row:last-child { border-bottom: 0; }
   .row .meta { color: var(--ink-soft); font-size: 11.5px; white-space: nowrap; }
   .tag { font-size: 10px; letter-spacing: .05em; text-transform: uppercase; color: var(--accent); background: #e1ebfe; border-radius: 5px; padding: 2px 6px; }
-  .race-row { display: flex; align-items: center; gap: 10px; justify-content: space-between; padding: 9px 0; border-bottom: 1px dashed var(--panel-edge); font-size: 13px; }
+  .race-row { display: flex; align-items: center; gap: 10px; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed var(--panel-edge); font-size: 13px; }
   .race-row:last-child { border-bottom: 0; }
   .race-row .rl { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .race-row .tag { flex: none; white-space: nowrap; }
   .race-row .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .race-row .rr { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
   .race-row .rdate { color: var(--ink-soft); font-size: 11.5px; font-variant-numeric: tabular-nums; }
   .rstatus { font-size: 9.5px; letter-spacing: .06em; text-transform: uppercase; padding: 2px 7px; border-radius: 5px; font-weight: 700; }
   .rstatus.up { color: #fff; background: var(--accent); }
   .rstatus.past { color: var(--ink-soft); background: #e4ebf7; }
-  .strava { display: flex; gap: 12px; align-items: center; margin-top: 18px; padding: 12px 14px; border-radius: 10px;
+  .strava { display: flex; gap: 12px; align-items: center; margin-top: 14px; padding: 12px 14px; border-radius: 10px;
     text-decoration: none; color: var(--ink); background: linear-gradient(180deg,#ffffff,#fdefe8); border: 1px solid #f3c9b4; }
   .strava:hover { border-color: #fc5200; }
+  /* short screens: keep the races window scroll-free */
+  @media (max-height: 720px) {
+    #win-races .lede { display: none; }
+    #win-races .stats { margin: 4px 0 8px; }
+    #win-races .stat { padding: 8px 4px; }
+    #win-races .race-row { padding: 6px 0; }
+    #win-races .strava { margin-top: 10px; padding: 9px 12px; }
+    #win-races .strava br, #win-races .strava .s-sub { display: none; }
+  }
+  /* phones: drop the city so race names have room */
+  @media (max-width: 560px) { #win-races .race-row .pl { display: none; } }
   .strava .s-ic { font-size: 22px; }
   .strava .s-sub { font-size: 11.5px; color: var(--ink-soft); }
   /* flight map */
@@ -1050,6 +1062,7 @@
 
   /* ---------- races: data + auto past/upcoming ---------- */
   var RACES = [
+    { nm: "Jackson Hole Half Marathon", place: "Jackson, WY", dist: "13.1", date: "2027-06-12", url: "https://jhhalf.com/" },
     { nm: "53rd Mile High United Way Turkey Trot", place: "Denver", dist: "4 mi", date: "2026-11-26", url: "https://unitedwaydenver.org/turkey-trot/" },
     { nm: "Run for Breast Cancer Half", place: "Centennial, CO", dist: "13.1", date: "2026-06-06", url: "https://runsignup.com/Race/CO/Centennial/RunForBreastCancer5K10KDENVERAURORA1212" },
     { nm: "CPH Half", place: "Copenhagen 🇩🇰", dist: "13.1", date: "2027-09-19", url: "https://cphhalf.dk/en/" },
@@ -1070,9 +1083,9 @@
       var when = r.approx ? ("~" + r._d.getFullYear()) : (mon[r._d.getMonth()] + " " + r._d.getDate() + ", " + r._d.getFullYear());
       if (r.time && !r._up) when += " · " + r.time;   // finish time, filled in from results emails
       html += '<div class="race-row"><span class="rl"><span class="tag">' + r.dist + '</span>' +
-              '<span class="nm">' + name + ' · ' + r.place + '</span></span>' +
+              '<span class="nm">' + name + '<span class="pl"> · ' + r.place + '</span></span></span>' +
               '<span class="rr"><span class="rdate">' + when + '</span>' +
-              '<span class="rstatus ' + (r._up ? "up" : "past") + '">' + (r._up ? "upcoming" : "past") + '</span></span></div>';
+              '<span class="rstatus ' + (r._up ? "up" : "past") + '">' + (r._up ? "upcoming" : "completed") + '</span></span></div>';
     });
     document.getElementById("raceList").innerHTML = html;
     document.getElementById("raceStats").innerHTML =
